@@ -18,5 +18,6 @@ dnf install \
 
 authselect select gaze with-face-simultaneous with-silent-lastlog --force
 systemctl enable gdm.service
+systemctl disable bootc-fetch-apply-updates.timer
 
 rm -rf /var/{log,lib}/* /run/dnf /run/selinux-policy
