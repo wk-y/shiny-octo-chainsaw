@@ -1,6 +1,10 @@
 set -xeuo pipefail
 alias dnf='dnf -y'
 
+dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda vulkan xorg-x11-drv-nvidia-cuda-libs libva-nvidia-driver libva-utils vdpauinfo
+akmods --force --kernels "$(rpm -q --queryformat "%{VERSION}-%{RELEASE}.%{ARCH}" kernel)"
+
 dnf install dnf5-plugins
 dnf copr enable gundulabs/gaze
 
@@ -14,4 +18,4 @@ dnf install \
 authselect select gaze with-face-simultaneous with-silent-lastlog --force
 systemctl enable gdm.service
 
-rm -rf /var/{log,lib}/* /run/*
+rm -rf /var/{log,lib}/* /run/dnf /run/selinux-policy
