@@ -13,7 +13,8 @@ dnf install \
     power-profiles-daemon \
     gdm gnome-shell gnome-shell-extension-appindicator gnome-terminal nautilus \
     gaze gaze-gui gaze-gnome-extension \
-    flatpak vim-enhanced
+    steam gamescope gamemode \
+    flatpak vim-enhanced git
 
 authselect select gaze with-face-simultaneous with-silent-lastlog --force
 systemctl enable gdm.service
