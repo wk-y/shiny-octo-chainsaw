@@ -14,5 +14,4 @@ dnf install \
 authselect select gaze with-face-simultaneous with-silent-lastlog --force
 systemctl enable gdm.service
 
-rm -rf /run/dnf
-rm -rf /var/{log,lib}/*
+rm -rf /var/{log,lib}/* /run/*
