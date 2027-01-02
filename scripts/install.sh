@@ -9,7 +9,7 @@ dnf install dnf5-plugins
 dnf copr enable gundulabs/gaze
 
 dnf install \
-    langpacks-en \
+    default-fonts langpacks-en \
     power-profiles-daemon \
     gdm gnome-shell gnome-shell-extension-appindicator gnome-terminal nautilus \
     gaze gaze-gui gaze-gnome-extension \
